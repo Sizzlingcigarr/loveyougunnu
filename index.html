@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I Love You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    background:#000;
+    overflow:hidden;
+}
+
+/* Center Text */
+.center-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:white;
+    text-align:center;
+    z-index:2;
+}
+
+.center-text h1{
+    font-size:56px;
+    animation: glow 2s infinite alternate;
+}
+
+/* Glow Animation */
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #ff4d6d;
+        transform:scale(1);
+    }
+    to{
+        text-shadow:0 0 35px #ff1e56;
+        transform:scale(1.1);
+    }
+}
+
+/* Credit Text */
+.credit{
+    position:absolute;
+    right:15px;
+    bottom:15px;
+    color:#fff;
+    font-size:14px;
+    opacity:0.85;
+    z-index:2;
+}
+
+/* Heart Animation */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    color:#ff4d6d;
+    font-size:20px;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-110vh) scale(1.6);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="center-text">
+    <h1>I love you Himanshi so much ❤️</h1>
+</div>
+
+<div class="credit">
+    Made by Alwin with love 💖
+</div>
+
+<script>
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    heart.style.fontSize = (14 + Math.random() * 30) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+// Infinite hearts (never stop)
+setInterval(createHeart, 220);
+</script>
+
+</body>
+</html>
